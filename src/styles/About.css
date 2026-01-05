@@ -1,0 +1,101 @@
+/* About Page Styles */
+.about-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 20px;
+  min-height: calc(100vh - 70px);
+}
+
+.about-title {
+  text-align: center;
+  font-size: 2.8rem;
+  margin-bottom: 50px;
+  color: #7f0adf;
+}
+
+.about-section {
+  margin-bottom: 60px;
+}
+
+.about-section h2 {
+  font-size: 2rem;
+  margin-bottom: 20px;
+  color: #eaecf1;
+}
+
+.about-section p {
+  font-size: 1.1rem;
+  line-height: 1.7;
+  margin-bottom: 15px;
+  color: #ebedf0;
+}
+
+.hobbies-list {
+  list-style: none;
+  padding: 0;
+  margin: 20px 0;
+}
+
+.hobbies-list li {
+  font-size: 1.1rem;
+  margin-bottom: 10px;
+  padding-left: 25px;
+  position: relative;
+  color: #e8e9eb;
+}
+
+.hobbies-list li::before {
+  content: '•';
+  color: #4299e1;
+  font-size: 1.5rem;
+  position: absolute;
+  left: 0;
+}
+
+.quote {
+  font-style: italic;
+  padding: 20px;
+  margin: 30px 0;
+  background-color: #f7fafc;
+  border-left: 4px solid #4299e1;
+  color: #0a0a0a;
+  font-size: 1.2rem;
+}
+
+.skills-section, .tools-section {
+  color: #ffffff;
+  margin-bottom: 60px;
+}
+
+.skills-grid, .tools-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.skill-item, .tool-item {
+  background-color: #e2e8f0;
+  padding: 12px 20px;
+  border-radius: 6px;
+  text-align: center;
+  font-weight: 500;
+  color: #2d3748;
+  transition: all 0.3s ease;
+}
+
+.skill-item:hover, .tool-item:hover {
+  background-color: #4299e1;
+  color: white;
+  transform: translateY(-3px);
+}
+
+@media (max-width: 768px) {
+  .about-title {
+    font-size: 2.2rem;
+  }
+  
+  .skills-grid, .tools-grid {
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  }
+}

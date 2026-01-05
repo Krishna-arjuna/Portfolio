@@ -1,24 +1,47 @@
-import logo from './logo.svg';
-import './App.css';
+import React, { useRef } from "react";
+import { BrowserRouter as Router, Routes, Route, useLocation } from "react-router-dom";
+import { CSSTransition, TransitionGroup } from "react-transition-group";
+
+import Navbar from "./components/Navbar";
+import Home from "./pages/Home";
+import About from "./pages/About";
+import Projects from "./pages/Projects";
+import Resume from "./pages/Resume";
+
+import "./styles/App.css";
+
+function AnimatedRoutes() {
+  const location = useLocation();
+  const nodeRef = useRef(null);
+
+  return (
+    <TransitionGroup component={null}>
+      <CSSTransition
+        key={location.pathname}
+        classNames="fade"
+        timeout={300}
+        nodeRef={nodeRef}
+        unmountOnExit
+      >
+        <div ref={nodeRef}>
+          <Routes location={location}>
+            <Route path="/" element={<Home />} />
+            <Route path="/about" element={<About />} />
+            <Route path="/projects" element={<Projects />} />
+            <Route path="/resume" element={<Resume />} />
+          </Routes>
+        </div>
+      </CSSTransition>
+    </TransitionGroup>
+  );
+}
 
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <Router>
+      <Navbar />
+      <AnimatedRoutes />
+    </Router>
   );
 }
 

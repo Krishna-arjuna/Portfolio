@@ -1,0 +1,148 @@
+/* ===============================
+   Global Reset & Base Styles
+================================ */
+
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ===============================
+   Body & Root App
+================================ */
+
+body {
+    text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+    background-color: var(--bs-body-bg);
+    color: var(--bs-body-color);
+    font-family: var(--bs-body-font-family);
+    font-size: var(--bs-body-font-size);
+    font-weight: var(--bs-body-font-weight);
+    line-height: var(--bs-body-line-height);
+    text-align: var(--bs-body-text-align);
+    margin: 0px;
+    margin-top: 65px;
+}
+
+.App {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ===============================
+   Page Transition Animations
+================================ */
+
+.fade-enter {
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+.fade-enter-active {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 300ms ease, transform 300ms ease;
+}
+
+.fade-exit {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.fade-exit-active {
+  opacity: 0;
+  transform: translateY(-10px);
+  transition: opacity 300ms ease, transform 300ms ease;
+}
+
+
+/* ===============================
+   Global Media Defaults
+================================ */
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* ===============================
+   Button Reset (Sync with Hero)
+================================ */
+
+button {
+  font-family: inherit;
+  outline: none;
+  border: none;
+  background: none;
+}
+
+/* ===============================
+   Responsive Typography
+================================ */
+
+@media (max-width: 768px) {
+  body {
+    font-size: 15px;
+  }
+}
+
+/* ===============================
+   Space / Galaxy Background
+================================ */
+
+.space-background {
+  position: relative;
+  min-height: 100vh;
+  background:
+    radial-gradient(1px 1px at 10% 20%, #ffffff 50%, transparent 51%),
+    radial-gradient(1px 1px at 30% 80%, #ffffff 50%, transparent 51%),
+    radial-gradient(1px 1px at 70% 30%, #ffffff 50%, transparent 51%),
+    radial-gradient(1px 1px at 90% 60%, #ffffff 50%, transparent 51%),
+    radial-gradient(2px 2px at 50% 50%, #ffffff 50%, transparent 51%),
+    linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+  background-repeat: repeat;
+  background-size:
+    200px 200px,
+    250px 250px,
+    300px 300px,
+    350px 350px,
+    400px 400px,
+    cover;
+  color: white;
+  overflow: hidden;
+}
+
+/* Floating stars animation */
+.space-background::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(1px 1px at 20% 30%, white, transparent),
+    radial-gradient(1px 1px at 80% 70%, white, transparent),
+    radial-gradient(1px 1px at 50% 50%, white, transparent);
+  background-size: 300px 300px;
+  animation: starsMove 60s linear infinite;
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+@keyframes starsMove {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-500px);
+  }
+}
+
+/* Highlighted text (INTRODUCE effect) */
+.highlight {
+  color: #c77dff;
+}
