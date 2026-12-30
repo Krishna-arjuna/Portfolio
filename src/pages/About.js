@@ -2,26 +2,21 @@ import React from 'react';
 import '../styles/About.css';
 
 const About = () => {
-  const skills = [
-    'C++', 'JavaScript', 'Go', 'Node.js', 'React.js',
-    'MongoDB', 'Next.js', 'Git','Python', 'Java',
-    'Tailwind CSS','Rust'
-  ];
-
-  const tools = ['Git', 'Google Chrome', 'VS Code', 'Eclipse IDE',  'Flutter', 'Linux',];
+  const skills = ['Python', 'FastAPI', 'Node.js', 'Express.js', 'JavaScript', 'SQL', 'MongoDB', 'React.js', 'Java', 'LangChain', 'ChromaDB', 'Rasa'];
+  const tools = ['Git', 'GitHub', 'VS Code', 'Postman', 'Docker', 'Ollama'];
 
   return (
     <div className="about-container">
       <div className="about-content">
-        <h1 className="about-title">Know Who I'm</h1>
+        <h1 className="about-title">About Chandan</h1>
         
         <section className="about-section">
           <h2>About Me</h2>
           <p>
-            Hi everyone! I'm Chandan M from Bengaluru.
+            I’m Chandan M, a 2026 Electronics and Communication Engineering graduate based in Bengaluru.
           </p>
           <p>
-           I’m a final-year ECE student who enjoys building real-world solutions using web technologies and IoT systems. I focus on creating clean, practical, and professional interfaces that mirror real industry use cases. I enjoy turning ideas into working products and continuously improving my skills through hands-on projects.
+           During my Infosys Springboard internship, I worked on BankBot, a banking chatbot built with Python and Rasa. I tested whether different ways of asking the same question led to the right response. In my college Q&A project, I explored a different approach using FastAPI, ChromaDB and a local language model.
           </p>
           <p>
             Outside of coding, I love engaging in activities that keep me creative and inspired:
@@ -37,7 +32,7 @@ const About = () => {
         </section>
 
         <section className="skills-section">
-          <h2>Professional Skillset</h2>
+          <h2>Technical Skills</h2>
           <div className="skills-grid">
             {skills.map((skill, index) => (
               <div key={index} className="skill-item">
