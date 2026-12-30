@@ -1,53 +1,24 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
-import { FaGithub, FaLinkedin, FaTwitter, FaInstagram, FaEnvelope } from 'react-icons/fa';
-import Typewriter from 'typewriter-effect';
+import { FaGithub, FaLinkedin, FaEnvelope } from 'react-icons/fa';
 import '../styles/Home.css';
 
 const Home = () => {
   return (
     <div className="home-container">
-      {/* Navigation Bar */}
-      <nav className="navbar">
-        <div className="nav-brand">
-          <span className="brand-text">Cg.</span>
-        </div>
-        <div className="nav-links">
-          <Link to="/" className="nav-link active">Home</Link>
-          <Link to="/about" className="nav-link">About</Link>
-          <Link to="/projects" className="nav-link">Projects</Link>
-          <Link to="/resume" className="nav-link">Resume</Link>
-        </div>
-      </nav>
+      
 
     
       {/* Hero Section */}
       <section className="space-background">
         <div className="hero-content">
-          <h1 className="hero-greeting">Hi There! 👋🏻</h1>
-          <h2 className="hero-name">I'M Chandan M Gowda</h2>
-          <h3 className="hero-title">
-            <Typewriter
-              options={{
-                strings: ["MERN Stack Developer", "Full Stack Developer", "Blockchain Enthusiast", "Web3 Developer"],
-                autoStart: true,
-                loop: true,
-                delay: 50,
-                deleteSpeed: 30,
-              }}
-            />
-          </h3>
-<a className="hero-separator">
- let me introduce myself
-</a>
+          <p className="hero-greeting">Bengaluru, India</p>
+          <h1 className="hero-name">Chandan M</h1>
+          <h2 className="hero-title">Backend Developer</h2>
           <p className="hero-description">
-           Final-year ECE student passionate about web development, IoT, and building real-world solutions. Experienced in developing responsive applications and smart systems, with a strong interest in startups and impactful technology.
+            I build REST APIs with Python, FastAPI and Node.js. My projects include a college chatbot that runs locally and a subscription tracker that schedules renewal emails.
             <br /><br />
-            I have hands-on experience in web development, working with modern technologies to build responsive, user-friendly applications, along with backend logic and database integration. 
-           
+            I’m a 2026 engineering graduate and former Infosys Springboard intern. I’m available immediately for backend and full-stack roles.
           </p>
-          
-          {/* Find Me On Section */}
           <div className="find-me-section">
             <h3 className="find-me-title">Find Me On</h3>
             <p className="find-me-subtitle">Feel free to connect with me</p>
@@ -78,7 +49,7 @@ const Home = () => {
         <div className="footer-content">
           <p className="footer-text">
             Designed and Developed by Chandan M <br />
-            Copyright © 2025 Cg
+            © 2026 Chandan M
           </p>
           <div className="footer-social">
             <a href="https://github.com/Krishna-arjuna" target="_blank" rel="noopener noreferrer" className="footer-social-link">
