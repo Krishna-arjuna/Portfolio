@@ -1,64 +1,39 @@
+// Each project card uses a self-contained SVG, with no third-party image requests.
+function illustration(title, labels, color) {
+  const nodes = labels.map((label, index) => {
+    const x = 115 + 185 * index;
+    return '<rect x="' + (x - 73) + '" y="161" width="146" height="62" rx="14" fill="#15213b" stroke="' + color + '"/><text x="' + x + '" y="199" fill="white" font-size="19" text-anchor="middle">' + label + '</text>';
+  }).join('');
+  const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 320" font-family="sans-serif"><rect width="600" height="320" fill="#0b1226"/><text x="300" y="113" font-size="29" font-weight="bold" text-anchor="middle" fill="' + color + '">' + title + '</text><path d="M115 192H485" stroke="' + color + '" stroke-width="3"/>' + nodes + '</svg>';
+  return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+}
+
 export const projectsData = [
   {
     id: 1,
-    title: "My Restaurant",
-    description:
-      "A restaurant app that allows customers to order food online with interactive UI and user-friendly navigation.",
-    tags: ["HTML", "CSS", "JavaScript"],
-    githubLink: "https://github.com/Krishna-arjuna/My-Restaurant",
+    title: "College Q&A",
+    description: "Built a FastAPI service that answers routine questions directly and searches college information with ChromaDB before generating local responses with Ollama.",
+    tags: ["Python","FastAPI","ChromaDB","Ollama"],
+    githubLink: "https://github.com/Krishna-arjuna/AI-Chatbot-for-college-administration-website",
     demoLink: "",
-    imageUrl: "https://images.unsplash.com/photo-1600891964599-f61ba0e24092?w=500&auto=format&fit=crop"
+    imageUrl: illustration("POST /chat", ["Question","Search","Answer"], "#63e3cb")
   },
   {
     id: 2,
-    title: "Agent Management Dashboard",
-    description:
-      "Full-stack MERN application that enables administrators to manage agents and upload CSV lead data.",
-    tags: ["MongoDB", "Express", "React", "Node.js"],
-    githubLink: "https://github.com/Krishna-arjuna/Agent-mangament",
+    title: "Subscription Tracker",
+    description: "Built an Express API that links subscriptions to signed-in users and schedules email reminders 7, 5, 2 and 1 day before renewal.",
+    tags: ["Node.js","Express","MongoDB","JWT"],
+    githubLink: "https://github.com/Krishna-arjuna/Subscription-tracker",
     demoLink: "",
-    imageUrl: "https://i.pinimg.com/736x/cf/d5/8e/cfd58ec52156c7161f46dd27edf9a7c9.jpg"
+    imageUrl: illustration("Renewal reminders", ["7 &amp; 5 days","2 days","1 day"], "#b7a0ff")
   },
   {
     id: 3,
-    title: "AI Chatbot for College Administration",
-    description:
-      "Locally hosted AI chatbot that understands and answers queries using document retrieval and RAG with Llama3 model.",
-    tags: ["Python", "AI", "RAG", "Llama3"],
-    githubLink:
-      "https://github.com/Krishna-arjuna/AI-Chatbot-for-college-administration-website",
+    title: "Agent Management",
+    description: "Built an admin dashboard with role-based API access. A round-robin demo distributes five sample contacts across active agents.",
+    tags: ["React","Node.js","MongoDB","JWT"],
+    githubLink: "https://github.com/Krishna-arjuna/Agent-mangament",
     demoLink: "",
-    imageUrl: "https://i.pinimg.com/736x/a7/be/08/a7be08bc9792ffb56fb5f4d922c99856.jpg"
-  },
-  {
-    id: 4,
-    title: "Automatic Number Plate Recognition",
-    description:
-      "Number plate detection and recognition project using Python and YOLOv8.",
-    tags: ["Python", "YOLOv8", "CV", "Computer Vision"],
-    githubLink:
-      "https://github.com/Krishna-arjuna/automatic-number-plate-recognition-python-yolov8",
-    demoLink: "",
-    imageUrl: "https://i.pinimg.com/736x/09/4a/18/094a18dcf18e959bc8295dc97e732ce1.jpg"
-  },
-  {
-    id: 5,
-    title: "Ecommerce Demo",
-    description:
-      "React Native based eCommerce demo application showcasing basic shopping features.",
-    tags: ["React Native", "Mobile", "UI"],
-    githubLink: "https://github.com/Krishna-arjuna/ecommerce-demo",
-    demoLink: "",
-    imageUrl: "https://images.unsplash.com/photo-1512436991641-6745cdb1723f?w=500&auto=format&fit=crop"
-  },
-  {
-    id: 6,
-    title: "Will You Be My Valentine?",
-    description:
-      "A fun JavaScript-based project designed as an affectionate interactive page.",
-    tags: ["JavaScript", "HTML", "CSS"],
-    githubLink: "https://github.com/Krishna-arjuna/Will-you-be-my-Valentine-",
-    demoLink: "https://love-blue-zeta-77.vercel.app/?fbclid=PAT01DUAPEQ3RleHRuA2FlbQIxMABzcnRjBmFwcF9pZA81NjcwNjczNDMzNTI0MjcAAafWIBu9l6wKjt3sosca8HFk_4GNNoQN0fX3wqXycY9nRVB7Z8AQelK4ACZjtw_aem_2CnMbZl0AV5t_hKzDbkyCQ",
-    imageUrl: "https://i.pinimg.com/736x/8e/27/32/8e2732b38f7a0858d5e68b58601b487f.jpg"
+    imageUrl: illustration("Contact assignment", ["5 leads","Agent A","Agent B"], "#ffbd83")
   }
 ];
